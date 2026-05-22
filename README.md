@@ -1,70 +1,189 @@
-# Getting Started with Create React App
+# 🛍️ Okiti Fragrance — Mini E-Commerce Store
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> A stylish, fully functional e-commerce storefront built for a Nigerian perfume and fashion brand — allowing customers to browse collections, add to cart, and complete purchases via WhatsApp.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🔍 Problem Statement
 
-### `npm start`
+Okiti Fragrance, a perfume and fashion brand, had no online store. Sales happened entirely through word of mouth and informal social media messaging. There was no professional way for customers to browse products, see prices, or place orders — meaning potential customers were lost every day.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+This project delivered a clean, mobile-friendly store that showcases the brand's collections professionally and converts browsers into buyers through a seamless WhatsApp checkout flow.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🎯 Project Objectives
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Build a visually appealing product catalogue for perfumes and fashion items
+- Display products with images, descriptions, and prices clearly
+- Implement a shopping cart that lets customers select multiple items
+- Calculate order totals automatically
+- Route completed orders directly to the vendor's WhatsApp to finalise the transaction
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🛠️ Tech Stack
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Layer | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Cart Logic | Vanilla JavaScript |
+| WhatsApp Integration | WhatsApp Click-to-Chat API |
+| Responsive Design | CSS Flexbox & Grid |
+| Version Control | Git / GitHub |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+> *No backend required — this is a lightweight frontend store with WhatsApp as the checkout backend.*
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## ✨ Features
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 🛒 Product Catalogue
+- Clean product grid displaying perfume and fashion collections
+- Each product card shows: product image, name, description, and price (₦)
+- Organised by category (Perfumes / Fashion)
+- Hover effects and smooth UI interactions
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 🛍️ Shopping Cart
+- "Add to Cart" button on every product
+- Cart updates in real time — item count shown in the navbar
+- Cart sidebar/modal showing all selected items with quantities
+- Increase, decrease, or remove items from cart
+- Automatic total calculation as items are added or removed
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 💬 WhatsApp Checkout
+- "Checkout" button generates a pre-filled WhatsApp message containing:
+  - Customer's selected items
+  - Quantities
+  - Individual prices
+  - Total order amount
+- Customer is redirected to the vendor's WhatsApp with the order summary ready to send
+- Vendor receives a clean, structured order to confirm and process
 
-## Learn More
+### 📱 Fully Responsive
+- Optimised for mobile — most customers browse on their phones
+- Works on all screen sizes from small Android phones to desktop
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 💬 WhatsApp Checkout Flow
 
-### Code Splitting
+```
+Customer clicks "Checkout"
+        ↓
+JavaScript builds order summary message:
+"Hello! I'd like to order:
+- Okiti Oud Intense x1 — ₦8,500
+- Noir Collection x2 — ₦15,000
+Total: ₦23,500
+Please confirm my order. Thank you!"
+        ↓
+WhatsApp opens with vendor's number pre-filled
+        ↓
+Customer sends the message
+        ↓
+Vendor confirms and arranges delivery/pickup
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## 🔄 Development Process
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Phase 1 — Brand Understanding
+- Reviewed the brand's product range, pricing, and target customers
+- Chose a clean, luxury aesthetic to match the fragrance brand identity
+- Planned product categories and card layout
 
-### Making a Progressive Web App
+### Phase 2 — Frontend Build
+- Built responsive product grid with CSS Flexbox and Grid
+- Designed product cards with image, name, price, and "Add to Cart" button
+- Implemented cart functionality entirely in JavaScript — no page reloads
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Phase 3 — Cart Logic (JavaScript)
+- Cart state managed in a JavaScript array of objects
+- Add, remove, and quantity update functions
+- Real-time total calculation on every cart change
+- Cart persists during the browsing session
 
-### Advanced Configuration
+### Phase 4 — WhatsApp Integration
+- On checkout, JavaScript loops through cart items to build the order string
+- Encodes the message and appends to the WhatsApp API URL:
+```javascript
+const message = encodeURIComponent(orderSummary);
+const whatsappURL = `https://wa.me/234XXXXXXXXXX?text=${message}`;
+window.open(whatsappURL, '_blank');
+```
+- Tested across mobile and desktop browsers
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Phase 5 — Polish & Handover
+- Added product images, final pricing, and brand copy
+- Tested full user journey from landing to WhatsApp redirect
+- Handed over to client with instructions for updating product listings
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 📈 Results & Impact
 
-### `npm run build` fails to minify
+| Metric | Outcome |
+|---|---|
+| Online presence | Brand now has a professional storefront beyond social media |
+| Customer experience | Customers can browse and order at any time, without waiting for a response |
+| Order clarity | Vendor receives structured orders — no more confused WhatsApp messages |
+| Mobile accessibility | Fully usable on the Android phones most customers use |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+## 📸 Screenshots
+
+![Okiti-Website](screenshots/Okiti.jpg)
+
+---
+
+## 🚀 How to View Locally
+
+```bash
+# Clone the repository
+git clone https://github.com/Yahwehboi/okiti-fragrance.git
+
+# Navigate to project folder
+cd okiti-fragrance
+
+# Open in browser
+# Simply open index.html in any browser — no server required
+```
+
+Or open `index.html` directly by double-clicking the file.
+
+**To update the WhatsApp number:**
+Open `script.js` and find:
+```javascript
+const whatsappNumber = "234XXXXXXXXXX";
+```
+Replace with the vendor's number in international format (no + sign, no spaces).
+
+---
+
+## 🔮 Future Improvements
+
+- Add product search and filter by price range or category
+- Integrate a simple backend for inventory management
+- Add customer order history (with email or phone login)
+- Connect to Paystack or Flutterwave for direct online payment option
+- Add Instagram feed integration to showcase new arrivals automatically
+
+---
+
+## 👤 Author
+
+**Agboola Anuoluwapo David**
+Data Analyst | Web Developer | CS Graduate
+
+- 🌐 Portfolio: [yahwehboi.github.io](https://yahwehboi.github.io)
+- 💼 LinkedIn: [linkedin.com/in/anuoluwapo-agboola-b11000195](https://linkedin.com/in/anuoluwapo-agboola-b11000195)
+- 📧 agboolaanouluwapo@gmail.com
+
+---
+
+## 📄 License
+
+MIT License — free to use and adapt for portfolio and educational purposes.
